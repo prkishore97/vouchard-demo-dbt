@@ -1,0 +1,14 @@
+claim_id: C-1007
+statement: Activated customer = triggered at least 3 product events within the first
+  14 days.
+domain: growth
+owner: growth-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/marts/customer.yml#fct_activation
+source_locator: models/marts/customer.yml#fct_activation
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_activation
+freshness_slo_days: 14

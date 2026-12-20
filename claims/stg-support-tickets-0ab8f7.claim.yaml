@@ -1,0 +1,14 @@
+claim_id: C-1014
+statement: Support ticket records tagged with business-hours indicator and first response
+  minutes.
+domain: support
+owner: ops-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/staging/_staging.yml#stg_support_tickets
+source_locator: models/staging/_staging.yml#stg_support_tickets
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.stg_support_tickets
+freshness_slo_days: 30

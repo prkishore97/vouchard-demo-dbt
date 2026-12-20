@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Active customer = placed a completed order in the last 90 days."
+    meta:
+      owner: alice@vouchard.com
+      domain: customer
+      vouchard:
+        slo_days: 30
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: days_since_order
+        description: "Days since the customer's most recent completed order; active if <= 90 days."
+
+  - name: fct_activation
+    description: "Activated customer = triggered at least 3 product events within the first 14 days."
+    meta:
+      owner: growth-data@vouchard.com
+      domain: growth
+      vouchard:
+        slo_days: 14

@@ -1,0 +1,9 @@
+{
+  "claimsDir": "claims",
+  "manifestPath": "target/manifest.json",
+  "schemaYmlPaths": [
+    "models",
+    "docs"
+  ],
+  "failOnError": false
+}

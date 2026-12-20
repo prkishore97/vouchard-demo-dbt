@@ -1,0 +1,14 @@
+claim_id: C-1019
+statement: Support SLA performance measured during business hours against a 120-minute
+  response target.
+domain: support
+owner: ops-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: docs/metrics.yml#fct_support_sla
+source_locator: docs/metrics.yml#fct_support_sla
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_support_sla
+freshness_slo_days: 30

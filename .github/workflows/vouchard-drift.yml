@@ -1,0 +1,25 @@
+name: vouchard-drift
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build baseline and current manifests
+        run: |
+          pip install dbt-duckdb vouchard
+          dbt seed --profiles-dir .
+          dbt compile --profiles-dir .
+          cp target/manifest.json /tmp/current_manifest.json
+      - name: Check Vouchard drift
+        run: |
+          vow lint claims --manifest /tmp/current_manifest.json

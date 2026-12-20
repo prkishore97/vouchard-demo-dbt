@@ -1,0 +1,13 @@
+claim_id: C-1010
+statement: Cleaned customer accounts excluding internal employee test domains.
+domain: customer
+owner: data-platform@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/staging/_staging.yml#stg_customers
+source_locator: models/staging/_staging.yml#stg_customers
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.stg_customers
+freshness_slo_days: 30

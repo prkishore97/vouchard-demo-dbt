@@ -1,0 +1,14 @@
+claim_id: C-1003
+statement: Product usage event counts per customer including first 14-day onboarding
+  activity.
+domain: growth
+owner: growth-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/intermediate/_intermediate.yml#int_customer_activity
+source_locator: models/intermediate/_intermediate.yml#int_customer_activity
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.int_customer_activity
+freshness_slo_days: 30

@@ -1,0 +1,7 @@
+vouchard_demo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "vouchard_demo.duckdb"
+      threads: 4

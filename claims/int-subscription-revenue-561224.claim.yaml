@@ -1,0 +1,14 @@
+claim_id: C-1002
+statement: Active and churned subscription revenue normalized to USD excluding paused
+  subscriptions.
+domain: revenue
+owner: finance-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/intermediate/_intermediate.yml#int_subscription_revenue
+source_locator: models/intermediate/_intermediate.yml#int_subscription_revenue
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.int_subscription_revenue
+freshness_slo_days: 30

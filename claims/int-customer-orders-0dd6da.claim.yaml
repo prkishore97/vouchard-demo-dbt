@@ -1,0 +1,14 @@
+claim_id: C-1001
+statement: Customer order rollups including total completed spend and days since last
+  completed order.
+domain: customer
+owner: data-platform@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/intermediate/_intermediate.yml#int_customer_orders
+source_locator: models/intermediate/_intermediate.yml#int_customer_orders
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.int_customer_orders
+freshness_slo_days: 30

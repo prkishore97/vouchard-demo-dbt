@@ -1,0 +1,18 @@
+claim_id: C-1017
+statement: 'Net revenue retention cohort taxonomy: aggregates active recurring subscription
+  revenue by starting cohort month across a trailing 12-month observation window,
+  excluding paused contracts, one-time enterprise onboarding fees, and internal employee
+  test accounts. Each cohort tracks starting MRR against retained MRR so finance and
+  executive dashboards share a single reconciled retention denominator across regions,
+  plans, and billing cycles without double-counting mid-month upgrades or downgrades.'
+domain: finance
+owner: finance-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: docs/metrics.yml#fct_retention
+source_locator: docs/metrics.yml#fct_retention
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_retention
+freshness_slo_days: 30

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vouchard": {
+      "command": "vow",
+      "args": ["mcp", "--dir", "claims"]
+    }
+  }
+}

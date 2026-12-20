@@ -1,0 +1,13 @@
+claim_id: C-1018
+statement: First-touch marketing attribution using UTM source within a 30-day window.
+domain: marketing
+owner: marketing-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: docs/metrics.yml#fct_marketing_attribution
+source_locator: docs/metrics.yml#fct_marketing_attribution
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_marketing_attribution
+freshness_slo_days: 30

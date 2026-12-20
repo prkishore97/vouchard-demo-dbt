@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer accounts excluding internal employee test domains."
+    meta:
+      owner: data-platform@vouchard.com
+      domain: customer
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: stg_orders
+    description: "Normalized order records with amounts, discount percentages, and fulfillment statuses."
+    meta:
+      owner: finance-data@vouchard.com
+      domain: revenue
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+  - name: stg_subscriptions
+    description: "Normalized SaaS subscription records with MRR, setup fees, and ACV."
+    meta:
+      owner: finance-data@vouchard.com
+      domain: revenue
+  - name: stg_events
+    description: "Deduplicated product usage events across login, query_run, export, and invite."
+    meta:
+      owner: growth-data@vouchard.com
+      domain: product
+  - name: stg_support_tickets
+    description: "Support ticket records tagged with business-hours indicator and first response minutes."
+    meta:
+      owner: ops-data@vouchard.com
+      domain: support
+  - name: stg_campaigns
+    description: "Marketing campaign spend and UTM attribution window configuration."
+    meta:
+      owner: growth-data@vouchard.com
+      domain: marketing

@@ -1,0 +1,14 @@
+claim_id: C-1016
+statement: Churned account = zero active usage for more than 60 consecutive days.
+domain: growth
+owner: growth-data@vouchard.com
+approval: approved
+source:
+  type: schema_yml
+  url: docs/metrics.yml#fct_churn
+source_locator: docs/metrics.yml#fct_churn
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_churn
+freshness_slo_days: 30
+last_verified_at: '2026-12-20T07:14:47Z'

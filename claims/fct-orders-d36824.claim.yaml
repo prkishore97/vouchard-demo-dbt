@@ -1,0 +1,13 @@
+claim_id: C-1008
+statement: Completed high-value orders >= $250 with discount <= 30%.
+domain: revenue
+owner: finance-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/marts/revenue.yml#fct_orders
+source_locator: models/marts/revenue.yml#fct_orders
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_orders
+freshness_slo_days: 30

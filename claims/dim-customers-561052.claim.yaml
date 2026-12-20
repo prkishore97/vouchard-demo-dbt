@@ -1,0 +1,13 @@
+claim_id: C-1005
+statement: Active customer = placed a completed order in the last 90 days.
+domain: customer
+owner: alice@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/marts/customer.yml#dim_customers
+source_locator: models/marts/customer.yml#dim_customers
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.dim_customers
+freshness_slo_days: 30

@@ -1,0 +1,14 @@
+claim_id: C-1006
+statement: Days since the customer's most recent completed order; active if <= 90
+  days.
+domain: customer
+owner: alice@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/marts/customer.yml#dim_customers.days_since_order
+source_locator: models/marts/customer.yml#dim_customers.days_since_order
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.dim_customers
+freshness_slo_days: 30

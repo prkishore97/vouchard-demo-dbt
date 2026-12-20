@@ -1,0 +1,14 @@
+claim_id: C-1011
+statement: Normalized order records with amounts, discount percentages, and fulfillment
+  statuses.
+domain: revenue
+owner: finance-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/staging/_staging.yml#stg_orders
+source_locator: models/staging/_staging.yml#stg_orders
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.stg_orders
+freshness_slo_days: 30

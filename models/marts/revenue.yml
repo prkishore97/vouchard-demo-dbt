@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Completed high-value orders >= $250 with discount <= 30%."
+    meta:
+      owner: finance-data@vouchard.com
+      domain: revenue
+      vouchard:
+        slo_days: 30
+
+  - name: fct_mrr
+    description: "Active MRR subscriptions; Enterprise tier requires annual contract value >= $25000."
+    meta:
+      owner: finance-data@vouchard.com
+      domain: revenue
+      vouchard:
+        slo_days: 30

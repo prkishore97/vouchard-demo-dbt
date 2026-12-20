@@ -1,0 +1,14 @@
+claim_id: C-1013
+statement: Deduplicated product usage events across login, query_run, export, and
+  invite.
+domain: product
+owner: growth-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/staging/_staging.yml#stg_events
+source_locator: models/staging/_staging.yml#stg_events
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.stg_events
+freshness_slo_days: 30

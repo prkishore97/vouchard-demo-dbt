@@ -1,0 +1,13 @@
+claim_id: C-1015
+statement: Marketing campaign spend and UTM attribution window configuration.
+domain: marketing
+owner: growth-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/staging/_staging.yml#stg_campaigns
+source_locator: models/staging/_staging.yml#stg_campaigns
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.stg_campaigns
+freshness_slo_days: 30

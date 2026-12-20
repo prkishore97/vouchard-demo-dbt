@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fct_churn
+    description: "Churned account = zero active usage for more than 60 consecutive days."
+    meta:
+      owner: growth-data@vouchard.com
+      domain: growth
+      vouchard:
+        slo_days: 30
+
+  - name: fct_retention
+    description: "Net revenue retention cohort taxonomy: aggregates active recurring subscription revenue by starting cohort month across a trailing 12-month observation window, excluding paused contracts, one-time enterprise onboarding fees, and internal employee test accounts. Each cohort tracks starting MRR against retained MRR so finance and executive dashboards share a single reconciled retention denominator across regions, plans, and billing cycles without double-counting mid-month upgrades or downgrades."
+    meta:
+      owner: finance-data@vouchard.com
+      domain: finance
+      vouchard:
+        slo_days: 30
+
+  - name: fct_marketing_attribution
+    description: "First-touch marketing attribution using UTM source within a 30-day window."
+    meta:
+      owner: marketing-data@vouchard.com
+      domain: marketing
+
+  - name: fct_support_sla
+    description: "Support SLA performance measured during business hours against a 120-minute response target."
+    meta:
+      owner: ops-data@vouchard.com
+      domain: support

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_customer_orders
+    description: "Customer order rollups including total completed spend and days since last completed order."
+    meta:
+      owner: data-platform@vouchard.com
+      domain: customer
+  - name: int_subscription_revenue
+    description: "Active and churned subscription revenue normalized to USD excluding paused subscriptions."
+    meta:
+      owner: finance-data@vouchard.com
+      domain: revenue
+  - name: int_customer_activity
+    description: "Product usage event counts per customer including first 14-day onboarding activity."
+    meta:
+      owner: growth-data@vouchard.com
+      domain: growth
+  - name: int_ticket_sla
+    description: "Business-hours support tickets evaluated against a 120-minute first-response SLA."
+    meta:
+      owner: ops-data@vouchard.com
+      domain: support

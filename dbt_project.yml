@@ -1,0 +1,22 @@
+name: "vouchard_demo"
+version: "1.0.0"
+config-version: 2
+
+profile: "vouchard_demo"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+docs-paths: ["docs"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  vouchard_demo:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

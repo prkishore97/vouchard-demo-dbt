@@ -1,0 +1,14 @@
+claim_id: C-1004
+statement: Business-hours support tickets evaluated against a 120-minute first-response
+  SLA.
+domain: support
+owner: ops-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/intermediate/_intermediate.yml#int_ticket_sla
+source_locator: models/intermediate/_intermediate.yml#int_ticket_sla
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.int_ticket_sla
+freshness_slo_days: 30

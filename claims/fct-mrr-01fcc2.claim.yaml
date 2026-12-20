@@ -1,0 +1,14 @@
+claim_id: C-1009
+statement: Active MRR subscriptions; Enterprise tier requires annual contract value
+  >= $25000.
+domain: revenue
+owner: finance-data@vouchard.com
+approval: draft
+source:
+  type: schema_yml
+  url: models/marts/revenue.yml#fct_mrr
+source_locator: models/marts/revenue.yml#fct_mrr
+depends_on:
+- type: dbt_model
+  external_id: model.vouchard_demo.fct_mrr
+freshness_slo_days: 30
