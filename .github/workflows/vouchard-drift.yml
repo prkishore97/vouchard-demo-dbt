@@ -3,23 +3,50 @@ name: vouchard-drift
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
-  drift:
+  post-merge-drift:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Build baseline and current manifests
+
+      - name: Install dbt-duckdb and vouchard
+        run: pip install --upgrade dbt-duckdb "vouchard>=0.1.8"
+
+      - name: Compile current manifest (HEAD)
         run: |
-          pip install dbt-duckdb vouchard
-          dbt seed --profiles-dir .
           dbt compile --profiles-dir .
           cp target/manifest.json /tmp/current_manifest.json
-      - name: Check Vouchard drift
+
+      - name: Compile previous manifest (HEAD~1)
+        run: |
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            git worktree add /tmp/prev HEAD~1
+            (cd /tmp/prev && dbt compile --profiles-dir .)
+            cp /tmp/prev/target/manifest.json /tmp/prev_manifest.json
+            git worktree remove --force /tmp/prev
+          else
+            cp /tmp/current_manifest.json /tmp/prev_manifest.json
+          fi
+
+      - name: Lint claims against current manifest
         run: |
           vow lint claims --manifest /tmp/current_manifest.json
+
+      - name: Detect post-merge drift (non-blocking)
+        run: |
+          echo "### Vouchard Post-Merge Drift Report" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          vow drift --before /tmp/prev_manifest.json --after /tmp/current_manifest.json | tee -a "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "### Claim Freshness" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          vow claims --dir claims | tee -a "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
