@@ -24,8 +24,9 @@ fi
 CSRF=$(curl -fsS -c "$COOKIE_JAR" "$APP_URL/api/auth/csrf" | python3 -c "import sys,json; print(json.load(sys.stdin)['csrfToken'])")
 
 curl -fsS -b "$COOKIE_JAR" -c "$COOKIE_JAR" -X POST "$APP_URL/api/auth/callback/dev-login" \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "email=${EMAIL}&csrfToken=${CSRF}&json=true" > /dev/null
+  --data-urlencode "email=${EMAIL}" \
+  --data-urlencode "csrfToken=${CSRF}" \
+  --data-urlencode "json=true" > /dev/null
 
 echo "Uploading target/manifest.json -> $APP_URL/api/ingest/manifest"
 curl -fsS -b "$COOKIE_JAR" -X POST "$APP_URL/api/ingest/manifest" \
