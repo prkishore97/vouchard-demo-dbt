@@ -7,6 +7,6 @@ select
     status,
     started_at,
     last_active_at,
-    datediff('day', last_active_at, current_date) as days_inactive
+    {{ v_datediff('day', 'last_active_at', 'current_date') }} as days_inactive
 from {{ ref('stg_subscriptions') }}
 where status != 'paused'

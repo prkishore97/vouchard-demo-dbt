@@ -5,3 +5,11 @@ vouchard_demo:
       type: duckdb
       path: "vouchard_demo.duckdb"
       threads: 4
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: techperi
+      dataset: vouchard_demo
+      threads: 4
+      timeout_seconds: 300
+      location: US
