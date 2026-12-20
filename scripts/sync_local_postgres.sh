@@ -9,6 +9,13 @@ trap 'rm -f "$COOKIE_JAR"' EXIT
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
+if [[ -f "$ROOT_DIR/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT_DIR/.env"
+  set +a
+fi
+
 if [[ ! -f "$ROOT_DIR/target/manifest.json" ]]; then
   echo "target/manifest.json not found. Run 'dbt docs generate --profiles-dir .' first." >&2
   exit 1
@@ -33,3 +40,18 @@ curl -fsS -b "$COOKIE_JAR" -X POST "$APP_URL/api/ingest/schema-yml" \
   -F "file4=@${ROOT_DIR}/models/marts/revenue.yml" \
   -F "file5=@${ROOT_DIR}/docs/metrics.yml"
 echo ""
+
+if [[ -n "${VOUCHARD_LLM_KEY:-}" ]]; then
+  echo "Syncing LLM config (${VOUCHARD_LLM_PROVIDER:-custom} / ${VOUCHARD_LLM_MODEL:-}) -> $APP_URL/api/workspace/llm"
+  LLM_PAYLOAD=$(python3 -c "import json, os; print(json.dumps({
+    'enabled': True,
+    'provider': os.environ.get('VOUCHARD_LLM_PROVIDER', 'custom'),
+    'baseUrl': os.environ.get('VOUCHARD_LLM_BASE_URL', ''),
+    'model': os.environ.get('VOUCHARD_LLM_MODEL', ''),
+    'apiKey': os.environ.get('VOUCHARD_LLM_KEY', ''),
+  }))")
+  curl -fsS -b "$COOKIE_JAR" -X PUT "$APP_URL/api/workspace/llm" \
+    -H "Content-Type: application/json" \
+    -d "$LLM_PAYLOAD"
+  echo ""
+fi

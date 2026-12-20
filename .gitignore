@@ -1,4 +1,6 @@
 .venv/
+.env
+.env.local
 *.duckdb
 *.duckdb.wal
 target/
