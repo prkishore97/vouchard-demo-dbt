@@ -19,4 +19,7 @@ dbt docs generate --profiles-dir .
 vow init --paths models,docs
 vow ingest
 vow lint claims --manifest target/manifest.json
+
+# 3. (Optional) Sync into local Vouchard Postgres + Dashboard (http://localhost:3001)
+./scripts/sync_local_postgres.sh
 ```
